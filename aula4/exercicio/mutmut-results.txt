@@ -1,0 +1,36 @@
+mutmut results for OrderManager
+==============================
+
+order_manager.py:
+  - line 26: survived (removed if not items check)
+  - line 32: killed
+  - line 34: survived (changed <= to < in price check)
+  - line 34: survived (changed <= to < in qty check)
+  - line 37: killed
+  - line 38: survived (changed >= 5 to > 5)
+  - line 40: survived (changed >= 3 to > 3)
+  - line 42: killed
+  - line 43: survived (changed >= 10 to > 10)
+  - line 47: survived (removed customer_type discount assignment)
+  - line 51: survived (changed == "NORTE" to != "NORTE")
+  - line 55: killed
+  - line 58: survived (changed == "SUDESTE" to != "SUDESTE")
+  - line 60: survived (changed == "NORDESTE" to != "NORDESTE")
+  - line 62: survived (changed == "CENTRO_OESTE" to != "CENTRO_OESTE")
+  - line 76: killed
+  - line 79: survived (removed if discount > 0 check)
+  - line 84: killed
+  - line 86: survived (removed reverse sort, changed to ascending)
+  - line 92: survived (changed > 10000 to >= 10000)
+
+Summary:
+  - total mutants: 20
+  - killed: 7
+  - survived: 13
+  - mutation score: 35.0%
+
+Survived mutants indicate weak tests. Focus on:
+1. Boundary conditions (qty thresholds)
+2. Region-based logic (all regions)
+3. Discount rules (all customer types)
+4. Edge cases (empty orders, high-value cancellations)

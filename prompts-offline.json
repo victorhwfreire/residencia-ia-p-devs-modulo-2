@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "model": "gemma3:1b",
+    "description": "Biblioteca de prompts otimizados para gemma3:1b via Ollama local. Modelos de 1B precisam de instrucoes diretas, contexto explicito e pouca ambiguidade.",
+    "usage": "python ia_helper.py --prompt-file prompts-offline.json --key <nome_do_prompt>"
+  },
+  "prompts": {
+    "prompt_framework_4_perguntas": {
+      "template": "Voce e um engenheiro Python senior. Vou te dar um codigo e voce deve melhora-lo seguindo 4 regras:\n\n1. Stack: Python 3.12, sem dependencias novas\n2. Regras: funcoes pequenas, nomes descritivos, tratamento de erro explicito\n3. Tarefa: {tarefa}\n4. Proibido: nao use 'any', nao use 'except:' generico, nao adicione imports externos\n\nCodigo:\n{codigo}\n\nResponda apenas com o codigo Python melhorado, sem explicacoes fora do codigo.",
+      "aula": 1,
+      "notas": "gemma3:1b funciona melhor com regras numeradas e proibicoes explicitas. Evite perguntas abertas."
+    },
+    "rules_file_claude_md": {
+      "template": "Crie um arquivo CLAUDE.md para um projeto Python. Use formato markdown com estas secoes:\n\n- Stack: Python 3.12, pytest, sem framework web\n- Convenções: funcoes menores que 20 linhas, type hints obrigatorios, nada de 'except:' vazio\n- Restricoes: nao adicione bibliotecas novas sem permissao, nao use print em producao\n- Exemplo de teste: pytest com funcoes pequenas, um assert por teste\n\nContexto do projeto: {contexto}\n\nResponda apenas com o conteudo do arquivo CLAUDE.md.",
+      "aula": 2,
+      "notas": "Modelos 1B precisam de template de saida explicito ('Responda apenas com...')."
+    },
+    "gerar_testes_pytest": {
+      "template": "Gere testes pytest para a funcao Python abaixo.\n\nRegras:\n1. Um teste para o caminho feliz (dados validos)\n2. Um teste para caso de borda (lista vazia, zero, string vazia, None)\n3. Um teste para erro (input invalido, excecao esperada)\n4. Cada teste deve ter exatamente UM motivo para falhar\n5. Nao use mocks a menos que a funcao chame API externa\n6. Nomeie os testes como test_<funcao>_quando_<condicao>_entao_<resultado>\n\nFuncao:\n{codigo}\n\nResponda apenas com o codigo dos testes pytest.",
+      "aula": 3,
+      "notas": "O template de 6 regras numeradas funciona melhor que blocos de texto livre. Nomeacao descritiva ajuda o modelo a manter foco."
+    },
+    "mutation_testing_mutmut": {
+      "template": "Analise estes resultados do mutmut e diga quais testes estao fracos.\n\nRegras:\n1. Um mutante sobrevive quando nenhum teste falha apos alteracao\n2. Cada mutante sobrevivente indica um teste faltante ou fraco\n3. Sugira 1 teste novo para cada mutante sobrevivente\n\nResultados do mutmut:\n{resultados}\n\nResponda em portugues, formato lista:\n- Mutante X: problema -> teste sugerido\n",
+      "aula": 4,
+      "notas": "A analise de mutmut eh melhor feita pelo modelo do que a geracao, pois requer raciocinio. Forneca os resultados em formato copiado do terminal."
+    },
+    "refatorar_com_testes": {
+      "template": "Refatore esta classe Python para reduzir complexidade.\n\nRegras:\n1. Extraia metodos pequenos (menos de 15 linhas cada)\n2. Mantenha a API publica igual (mesmos nomes de metodos e parametros)\n3. Use type hints em todos os metodos publicos\n4. Nao mude o comportamento — apenas a estrutura\n5. A complexidade ciclomatica deve cair (use radon cc para verificar)\n\nClasse:\n{codigo}\n\nResponda apenas com a classe refatorada.",
+      "aula": 4,
+      "notas": "Instrucao explicita de 'nao mude a API publica' evita que o modelo quebre compatibilidade."
+    },
+    "gerar_docstring_google": {
+      "template": "Gere docstring no formato Google para esta funcao Python.\n\nRegras:\n1. Primeira linha: o que a funcao faz em negocio (nao repita o nome)\n2. Args: tipo, descricao e restricao (ex: nao negativo, nao vazio)\n3. Returns: tipo e descricao\n4. Raises: cada excecao possivel com condicao que a dispara\n5. Exemplo: 1 bloco de codigo de uso real\n6. Se houver efeito colateral (escreve em arquivo, chama API), documente em 'Note:'\n\nFuncao:\n{codigo}\n\nResponda apenas com a docstring (incluindo as aspas triplas).",
+      "aula": 5,
+      "notas": "Formato Google eh estruturado e facil para modelos pequenos seguirem. Numere as regras."
+    },
+    "gerar_readme": {
+      "template": "Gere um README.md para este projeto Python.\n\nSecoes obrigatorias:\n1. Titulo e uma frase do que faz\n2. Pre-requisitos (Python 3.12, como ativar venv)\n3. Instalacao (pip install -r requirements.txt)\n4. Como rodar os testes (pytest --cov)\n5. Estrutura de pastas (lista simples)\n\nContexto do projeto:\n{contexto}\n\nResponda apenas com o conteudo do README.md.",
+      "aula": 5,
+      "notas": "5 secoes obrigatorias numeradas. Modelos 1B precisam de limites claros para nao fugir do escopo."
+    },
+    "revisao_critica_codigo": {
+      "template": "Voce e um revisor de codigo senior. Analise este codigo Python gerado por IA e liste problemas.\n\nVerifique item por item:\n1. Seguranca: eval, exec, pickle, SQL nao parametrizado, secrets no codigo?\n2. Erros: try/except generico, silenciamento de excecoes?\n3. Testabilidade: funcoes puras? dependencias injetadas?\n4. Logica: off-by-one, divisao por zero, condicao sempre verdadeira/falsa?\n5. Estilo: nomes claros, funcoes menores que 20 linhas?\n\nCodigo:\n{codigo}\n\nResponda em portugues, formato lista:\n- [CRITICO/AVISO/INFO] Categoria: descricao do problema e sugestao de correcao\n",
+      "aula": 6,
+      "notas": "Checklist enumerado ajuda o modelo a nao esquecer categorias. Classificacao critica/aviso/info da prioridade sem precisar de raciocinio complexo."
+    }
+  }
+}

@@ -1,0 +1,22 @@
+# CLAUDE.md — Template para Aula 2
+
+Preencha as secoes abaixo para criar seu rules file.
+Use como referencia o que voce aprendeu na Aula 1 (as 4 perguntas).
+
+## Stack
+- Python 3.12, pytest, sem frameworks web
+
+## Convenções
+- Funcoes menores que ___ linhas
+- Type hints obrigatórios em ___
+- Tratamento de erro: ___
+
+## Restrições
+- Não adicione dependencias ___
+- Não use ___
+
+## Exemplo de teste
+```python
+def test_exemplo():
+    assert True  # substitua por um teste real
+```
