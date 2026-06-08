@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "model": "claude-sonnet-4-6",
+    "interface": "Claude Desktop",
+    "description": "Biblioteca de prompts calibrados para Claude Desktop. Convive com prompts-offline.json (que serve ao Ollama/gemma3:1b). Use esta biblioteca nas aulas 3-6 e no projeto se preferir Claude em vez de Ollama local.",
+    "usage": "Abra o Claude Desktop, anexe o arquivo de codigo pelo botao de anexo, copie o template da chave desejada, cole no chat e envie.",
+    "fluxo": [
+      "1. Abra o Claude Desktop (ja logado na sua conta Anthropic).",
+      "2. Em uma nova conversa, clique no botao de anexo (clipe de papel) e selecione o arquivo .py alvo.",
+      "3. Copie o template da chave desejada deste JSON.",
+      "4. Cole no chat e envie.",
+      "5. Quando Claude responder, copie o codigo gerado e cole no seu editor / arquivo de testes / README."
+    ],
+    "diferencas_calibracao": {
+      "em_relacao_a_gemma3_1b": [
+        "Claude tolera instrucoes mais ricas e mais contexto — os templates aqui sao mais curtos (3-4 regras) e conversacionais.",
+        "Nao forcamos 'pense passo a passo' ou formato de saida rigido — Claude raciocina bem sozinho.",
+        "Pedimos para Claude 'explicar o raciocinio brevemente antes do codigo' para o aluno ver a logica.",
+        "Limite de contexto do plano free: ~3-4K tokens de entrada. Pedidos.py (~100 linhas) + prompt = ~3K. Cabe tranquilo."
+      ]
+    }
+  },
+  "prompts": {
+    "gerar_testes_pytest_claude": {
+      "template": "Gere testes pytest para o arquivo Python anexado.\n\nRegras:\n1. Cubra os 4 tipos: caminho feliz, caso de borda, erro (excecao esperada), e seguranca (se a funcao recebe input externo).\n2. Cada teste deve ter exatamente UM motivo para falhar. Nada de `assert True` ou `assert is not None` em funcoes que nunca retornam None.\n3. Nomeie como `test_<funcao>_quando_<condicao>_entao_<resultado>`.\n4. Sem mocks, a menos que a funcao chame API externa.\n\nExplique brevemente o raciocinio (1-2 linhas por teste) e depois entregue o codigo pytest pronto para colar em `tests/test_<modulo>.py`.",
+      "aula": 3,
+      "arquivo_alvo": "aula3/exercicio/pedidos.py",
+      "anexo": true,
+      "notas": "Claude tende a gerar testes uteis sem a coercividade rigida que gemma3:1b exige. A regra anti-fake (item 2) ainda precisa explicita porque Claude pode produzir assertions vazias em casos ambiguos."
+    },
+    "mutation_testing_mutmut_claude": {
+      "template": "Analise estes resultados do mutmut e me diga quais testes estao fracos.\n\nPara cada mutante sobrevivente:\n- O que a alteracao significa em linguagem de negocio\n- Por que o teste atual nao detectou\n- Qual teste novo escreveria para matar esse mutante\n\nResultados do mutmut:\n[cole aqui o conteudo do arquivo mutmut-results.txt]\n\nResponda em portugues, formato lista por mutante.",
+      "aula": 4,
+      "arquivo_alvo": null,
+      "anexo": false,
+      "notas": "Este prompt recebe TEXTO COLADO, nao arquivo. O aluno abre mutmut-results.txt no editor, copia todo o conteudo, e cola no chat. Pedir raciocinio por mutante e o teste novo e a parte pedagogica — Claude faz isso muito melhor que gemma3:1b."
+    },
+    "refatorar_com_testes_claude": {
+      "template": "Refatore a classe Python anexada para reduzir complexidade ciclomatica.\n\nRegras:\n1. Mantenha a API publica (mesmos nomes de metodos, mesmos parametros, mesmos retornos).\n2. Extraia metodos pequenos quando um metodo estiver com mais de 20 linhas ou multiplas responsabilidades.\n3. Use type hints em todos os metodos publicos.\n4. Nao mude o comportamento observavel — apenas a estrutura.\n\nAnexei o arquivo. Explique em 2-3 linhas o que voce extraiu e por que, e depois entregue a classe refatorada completa.",
+      "aula": 4,
+      "arquivo_alvo": "aula4/exercicio/order_manager.py",
+      "anexo": true,
+      "notas": "Pedir 'explique o que extraiu' obriga Claude a justificar a refatoracao e da ao aluno material para avaliar. A regra 1 (manter API) e critica — e o motivo do Labs pedir pytest --cov depois."
+    },
+    "gerar_docstring_google_claude": {
+      "template": "Gere docstrings no formato Google para todas as funcoes publicas do arquivo anexado.\n\nRegras:\n1. Primeira linha em linguagem de negocio (nao repita o nome da funcao).\n2. Args com tipo, descricao e restricao (ex: nao negativo, nao vazio).\n3. Returns com tipo e descricao.\n4. Raises listando cada excecao e a condicao que a dispara.\n5. Example com 1 bloco de codigo executavel (copiar e colar tem que funcionar).\n6. Se houver efeito colateral (DB, API, arquivo), documente em `Note:`.\n\nEntregue o arquivo completo com as docstrings inseridas, pronto para sobrescrever o original.",
+      "aula": 5,
+      "arquivo_alvo": "aula5/exercicio/order_manager.py",
+      "anexo": true,
+      "notas": "Pedimos o arquivo INTEIRO de volta, nao so as docstrings, para o aluno copiar e colar de uma vez. Claude e confiavel em formato Google, mas o aluno deve revisar os Examples — e a unica parte que ainda pode alucinar."
+    },
+    "gerar_readme_claude": {
+      "template": "Gere um README.md para este projeto Python.\n\nContexto do projeto:\n[cole aqui uma frase descrevendo o que o projeto faz, ex: 'OrderManager refatorado, gerencia pedidos com descontos por regiao, usa pytest']\n\nSecoes obrigatorias:\n1. Titulo e uma frase do que faz\n2. Pre-requisitos (Python 3.12, ativar venv)\n3. Instalacao (pip install -r requirements.txt)\n4. Como rodar os testes (pytest --cov)\n5. Estrutura de pastas (lista simples)\n\nResponda apenas com o conteudo do README.md, sem cercas de codigo markdown.",
+      "aula": 5,
+      "arquivo_alvo": null,
+      "anexo": false,
+      "notas": "Este prompt recebe CONTEXTO COLADO, nao arquivo. O aluno digita uma frase sobre o projeto. Claude inventa menos dependencias que gemma3:1b, mas o aluno ainda deve validar requirements.txt depois."
+    },
+    "revisao_critica_codigo_claude": {
+      "template": "Voce e revisor de codigo senior. Analise o arquivo anexado e liste problemas reais.\n\nVerifique item por item:\n1. Seguranca: `eval`, `exec`, `pickle.loads`, SQL com f-string, secrets hardcoded?\n2. Erros: `try/except` generico silenciando excecoes?\n3. Testabilidade: funcoes com efeito colateral nao isolado, dependencias nao injetadas?\n4. Logica: off-by-one, divisao por zero, condicao sempre verdadeira/falsa, comparacao com `==` onde `is` seria correto?\n5. Estilo: nomes pouco claros, funcoes com mais de 20 linhas?\n\nPara cada problema, classifique como CRITICO, AVISO ou INFO, e sugira a correcao concreta.\n\nSe nao encontrar nenhum problema, diga explicitamente. Nao invente problemas para parecer util.",
+      "aula": 6,
+      "arquivo_alvo": "aula6/exercicio/snippets/snippet_XX.py",
+      "anexo": true,
+      "notas": "A instrucao 'Se nao encontrar nenhum problema, diga explicitamente' e importante — sem ela, Claude pode inventar problemas minimos para parecer completo. A regra anti-alucinacao e a principal diferenca deste prompt em relacao a `revisao_critica_codigo` original."
+    }
+  }
+}

@@ -189,6 +189,55 @@ Se funcionar, sua IA local está pronta. Nada mais precisa de internet.
 
 ## Como usar a IA local em cada aula
 
+A partir da **Aula 3**, os labs podem ser feitos com **Claude Desktop** (caminho recomendado) ou com **Ollama local** (caminho legado). Escolha antes da aula.
+
+---
+
+## Claude Desktop (alternativa ao Ollama)
+
+**Pré-requisitos:**
+- [ ] **Claude Desktop** instalado → [claude.com/download](https://claude.com/download)
+- [ ] Conta Anthropic ativa e logado no app
+- [ ] Conexão à internet (Claude Desktop é app em nuvem, não roda local)
+
+**Fluxo de uso em 3 passos:**
+1. Abra o **Claude Desktop** e clique em nova conversa.
+2. Clique no botão de anexo (📎) e selecione o arquivo `.py` alvo. O código aparece com syntax highlighting.
+3. Copie o template da chave desejada de `prompts-claude.json` (navegue até o arquivo no seu editor) e cole no chat. Envie.
+
+Quando Claude responder, copie o código gerado e cole no seu editor / arquivo de testes / README.
+
+**Tabela comparativa rápida: Claude Desktop vs Ollama local**
+
+| Critério | Claude Desktop | Ollama + gemma3:1b |
+|----------|----------------|---------------------|
+| Qualidade de código | Excelente | Boa (com prompt bom) |
+| Setup inicial | 5 min (instalar app + login) | 10–30 min (Python, Ollama, modelo ~800 MB) |
+| Funciona offline | Não | Sim |
+| Custo | Plano free com limites | 100% gratuito |
+| Privacidade | Código vai para a nuvem Anthropic | 100% local |
+| Privacidade de dados corporativos | Não usar com dados sensíveis | Ideal |
+| Contexto máximo | ~200K tokens (plano Pro) | ~2K tokens efetivos |
+| Velocidade | Instantâneo | 10-30 tokens/seg (CPU) |
+
+**Quando escolher cada um:**
+- **Claude Desktop (recomendado para o curso):** setup rápido, qualidade alta, melhor para aprender.
+- **Ollama local:** se você trabalha com código que não pode sair da sua máquina (LGPD, dados sensíveis, NDA).
+
+**Limites do Claude Desktop (plano free):** ~3-4K tokens de entrada por mensagem. Para os arquivos deste curso (todos abaixo de 200 linhas), isso é suficiente. Se você atingir o limite, divida o arquivo em partes menores e peça uma seção por vez.
+
+**Biblioteca de prompts:** `prompts-claude.json` tem 6 chaves pré-calibradas:
+- `gerar_testes_pytest_claude` (aula 3)
+- `mutation_testing_mutmut_claude` (aula 4)
+- `refatorar_com_testes_claude` (aula 4)
+- `gerar_docstring_google_claude` (aula 5)
+- `gerar_readme_claude` (aula 5)
+- `revisao_critica_codigo_claude` (aula 6)
+
+As aulas 1 e 2 continuam usando apenas Ollama local (são sobre como escrever prompts — você precisa de um modelo de 1B para ver as limitações). A partir da **Aula 3**, cada lab tem as duas opções claramente identificadas.
+
+---
+
 ### Opção 1: ia_helper.py (recomendado)
 
 Cada aula tem prompts pré-calibrados em `prompts-offline.json`. Eles já incluem:

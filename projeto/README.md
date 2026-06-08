@@ -71,27 +71,54 @@ Seu objetivo: refatorar usando IA como assistente, mas mantendo o controle human
 - [ ] Rode `radon cc` e salve o resultado como `complexidade_antes.txt`
 
 ### Dia 3–4: Testes
-- [ ] Gere testes com gemma3:1b usando `gerar_testes_pytest`
+- [ ] Gere testes com a ferramenta de IA escolhida
 - [ ] Revise e corrija testes fakes
 - [ ] Meta: ≥ 70% coverage
 
+**Com Claude Desktop (recomendado):**
+- Abra Claude Desktop em nova conversa, anexe o arquivo legado pelo botão 📎.
+- Copie de `repo-modulo2/prompts-claude.json` o template da chave `gerar_testes_pytest_claude`.
+- Cole no chat e envie. Salve o código gerado em `projeto/entregas/tests/`.
+
+**Com Ollama local (alternativa):**
+- Rode `python ia_helper.py --prompt-file prompts-offline.json --key gerar_testes_pytest --code-file projeto/entregas/seu_codigo.py`.
+
 ### Dia 5–6: Refatoração
-- [ ] Use `refatorar_com_testes` para gerar rascunhos
+- [ ] Use a ferramenta de IA para gerar rascunhos de refatoração
 - [ ] Revise cada mudança
 - [ ] Rode `pytest` após cada passo
 - [ ] Rode `radon cc` e salve `complexidade_depois.txt`
 
+**Com Claude Desktop (recomendado):**
+- Anexe o código, copie de `prompts-claude.json` o template da chave `refatorar_com_testes_claude`, cole e envie.
+
+**Com Ollama local (alternativa):**
+- Rode `python ia_helper.py --prompt-file prompts-offline.json --key refatorar_com_testes --code-file projeto/entregas/seu_codigo.py`.
+
 ### Dia 7–8: Documentação
-- [ ] Gere README com `gerar_readme`
+- [ ] Gere README
 - [ ] Valide o quick start
-- [ ] Gere docstrings com `gerar_docstring_google`
+- [ ] Gere docstrings
 - [ ] Escreva o `CLAUDE.md`
+
+**Com Claude Desktop (recomendado):**
+- **README:** copie de `prompts-claude.json` o template da chave `gerar_readme_claude` e cole no chat. No campo `[cole aqui uma frase...]`, digite uma frase sobre o projeto. Sem anexo.
+- **Docstrings:** em nova conversa, anexe o código refatorado, copie de `prompts-claude.json` o template da chave `gerar_docstring_google_claude` e cole.
+
+**Com Ollama local (alternativa):**
+- Rode `python ia_helper.py --prompt-file prompts-offline.json --key gerar_readme --context "<seu contexto>"`.
+- Rode `python ia_helper.py --prompt-file prompts-offline.json --key gerar_docstring_google --code-file projeto/entregas/seu_codigo.py`.
 
 ### Dia 9: Revisão
 - [ ] Rode `mutmut run`
 - [ ] Interprete os resultados
 - [ ] Aplique o checklist de 7 itens no código final
 - [ ] Escreva o relatório crítico
+
+**Com Claude Desktop (recomendado para a análise do mutmut):**
+- Copie todo o conteúdo do relatório mutmut para o chat do Claude Desktop.
+- Copie de `prompts-claude.json` o template da chave `mutation_testing_mutmut_claude` e cole acima do relatório.
+- Para o checklist de 7 itens no código final: copie de `prompts-claude.json` o template da chave `revisao_critica_codigo_claude`, anexe o código e envie.
 
 ### Dia 10: Entrega
 - [ ] Commit e push na branch `projeto`
